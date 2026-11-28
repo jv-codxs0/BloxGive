@@ -134,6 +134,23 @@ header{
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 @media(max-width:560px){.urgency .go-mini{display:none}.urgency-in{font-size:.76rem;gap:8px}}
 
+/* ============ REAL AD ZONES ============ */
+.ad-zone{display:grid;gap:10px;margin-top:16px}
+.ad-slot{
+  position:relative;display:grid;place-items:center;
+  min-height:58px;padding:10px;border-radius:13px;
+  border:1px dashed rgba(255,255,255,.11);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  overflow:hidden;
+}
+.ad-slot > *{max-width:100%}
+.ad-slot iframe{margin:0 auto!important;border:0}
+.slot-320{min-height:72px}
+.slot-square{min-height:262px}
+.slot-flex{min-height:92px}
+.ad-slot .ad-tag{position:absolute;top:6px;left:6px;z-index:3}
+.ad-zone-note{font-size:.68rem;color:var(--muted);text-align:center;margin-top:-4px}
+
 /* ============ LIVE STRIP ============ */
 .live{
   display:flex;align-items:center;gap:9px;margin-top:14px;
@@ -279,52 +296,26 @@ header{
 .foot-note i{display:inline-flex;align-items:center;gap:5px;font-style:normal}
 .foot-note svg{width:13px;height:13px;color:var(--green)}
 
-/* ============ AD SLOTS ============ */
-.ad{
-  position:relative;border-radius:14px;overflow:hidden;
-  border:1px solid var(--stroke);background:#0f0f18;
-  display:block;isolation:isolate;
-}
+/* ============ AD TAGS / NATIVE ============ */
 .ad-tag{
-  position:absolute;top:7px;left:7px;z-index:3;font-size:.6rem;font-weight:900;
-  letter-spacing:.14em;text-transform:uppercase;color:#cfcfe0;
+  font-size:.6rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#cfcfe0;
   background:rgba(0,0,0,.6);padding:2px 7px;border-radius:5px;border:1px solid var(--stroke);
 }
-.ad-leader{
-  height:96px;display:grid;place-items:center;text-align:center;padding:14px;
-  background:linear-gradient(115deg,#1a1030,#2a1038 45%,#101a2e);
-  transition:.4s var(--ease);
-}
-.ad-leader:hover{filter:brightness(1.16)}
-.ad-leader .ad-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
-.ad-leader h4{font-size:.98rem;font-weight:900;letter-spacing:-.3px}
-.ad-leader p{font-size:.76rem;color:var(--muted)}
-.ad-btn{
-  font-size:.74rem;font-weight:900;padding:7px 14px;border-radius:8px;
-  background:#fff;color:#111;transition:.25s var(--ease);
-}
-.ad:hover .ad-btn{transform:scale(1.06)}
-.ad-square{min-height:250px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;
-  background:linear-gradient(160deg,#131a2c,#1d1030 60%,#2a0f1e);transition:.4s var(--ease)}
-.ad-square:hover{filter:brightness(1.14)}
-.ad-square .glow{
-  position:absolute;inset:0;z-index:0;
-  background:radial-gradient(220px 160px at 70% 22%, rgba(167,139,250,.32), transparent 70%);
-}
-.ad-square h4{font-size:1.05rem;font-weight:900;letter-spacing:-.4px;position:relative}
-.ad-square p{font-size:.78rem;color:var(--muted);margin:5px 0 12px;position:relative}
-.ad-square .ad-btn{position:relative;width:fit-content}
-.ad-dots{display:flex;gap:5px;justify-content:center;padding:8px}
-.ad-dots b{width:16px;height:3px;border-radius:2px;background:var(--stroke-2);transition:.3s}
-.ad-dots b.on{background:var(--red);width:26px}
 .ad-native{
-  display:flex;gap:14px;align-items:center;padding:14px;
+  display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;
+  border:1px solid var(--stroke);position:relative;
   background:linear-gradient(100deg,rgba(255,217,61,.07),rgba(255,59,59,.05));
 }
+.ad-native .ad-tag{position:absolute;top:7px;left:7px}
 .ad-native .thumb{width:54px;height:54px;border-radius:11px;flex:0 0 auto;
   background:linear-gradient(140deg,var(--gold),var(--orange));display:grid;place-items:center;font-size:1.5rem}
 .ad-native h5{font-size:.88rem;font-weight:800}
 .ad-native p{font-size:.74rem;color:var(--muted)}
+.ad-native .ad-btn{
+  margin-left:auto;font-size:.74rem;font-weight:900;padding:7px 14px;border-radius:8px;
+  background:#fff;color:#111;transition:.25s var(--ease);
+}
+.ad-native:hover .ad-btn{transform:scale(1.06)}
 
 /* ============ SECTIONS ============ */
 .section{margin-top:34px}
@@ -511,17 +502,27 @@ footer .legal{font-size:.72rem;max-width:70ch;line-height:1.6}
 
 <div class="wrap">
 
-  <!-- leaderboard ad -->
-  <a class="ad ad-leader" href="#" onclick="return false" aria-label="Advertisement">
-    <span class="ad-tag">Ad</span>
-    <div class="ad-inner">
-      <div style="text-align:left">
-        <h4 id="leadTitle">Build a Tycoon. Get Rich Fast.</h4>
-        <p id="leadSub">Play free — no download required</p>
-      </div>
-      <span class="ad-btn" id="leadBtn">Play Now</span>
+  <!-- ================= TOP AD ZONE ================= -->
+  <div class="ad-zone">
+    <div class="ad-slot slot-320">
+      <span class="ad-tag">Ad</span>
+      <script>
+        atOptions = {
+          'key' : '7199905ebc97912330f6566ae8f77dc8',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/7199905ebc97912330f6566ae8f77dc8"></script>
     </div>
-  </a>
+
+    <div class="ad-slot slot-flex">
+      <span class="ad-tag">Ad</span>
+      <script data-cfasync="false" src="https://afders.org/1/f852a8ce1a002c1eac45d684b31fef54"></script>
+    </div>
+  </div>
 
   <div class="live">
     <span class="dot"></span>
@@ -628,15 +629,15 @@ footer .legal{font-size:.72rem;max-width:70ch;line-height:1.6}
         </div>
       </div>
 
-      <!-- native ad -->
-      <a class="ad ad-native" href="#" onclick="return false" style="margin-top:16px">
+      <!-- native sponsored card (design element) -->
+      <a class="ad-native" href="#" onclick="return false" style="margin-top:16px">
         <span class="ad-tag">Sponsored</span>
         <div class="thumb">🎮</div>
         <div>
           <h5>Blox Tycoon Empire</h5>
           <p>Grow your factory from a single crate to a mega-empire.</p>
         </div>
-        <span class="ad-btn" style="margin-left:auto">Play</span>
+        <span class="ad-btn">Play</span>
       </a>
 
       <!-- live feed -->
@@ -701,15 +702,18 @@ footer .legal{font-size:.72rem;max-width:70ch;line-height:1.6}
 
     <!-- SIDEBAR -->
     <aside>
-      <a class="ad ad-square" href="#" onclick="return false">
+      <!-- sidebar ad: container unit -->
+      <div class="ad-slot slot-square">
         <span class="ad-tag">Ad</span>
-        <div class="glow"></div>
-        <div style="font-size:2rem;margin-bottom:auto;position:relative">💎</div>
-        <h4 id="sideTitle">Robux Rewards Club</h4>
-        <p id="sideSub">Complete 3 offers, get 5,000 R$ credited.</p>
-        <span class="ad-btn">Join Free</span>
-      </a>
-      <div class="ad-dots"><b class="on"></b><b></b><b></b></div>
+        <div id="container-6e5e960af8a9467357ef7e491ccc2a5f"></div>
+        <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/6e5e960af8a9467357ef7e491ccc2a5f"></script>
+      </div>
+
+      <!-- sidebar ad: secondary unit -->
+      <div class="ad-slot slot-flex">
+        <span class="ad-tag">Ad</span>
+        <script data-cfasync="false" src="https://bicea.org/14/4a6876b83c7eeeb6e8db7864d4564b21"></script>
+      </div>
 
       <div class="card" style="padding:16px;margin-top:16px">
         <h4 style="font-size:.92rem;margin-bottom:10px">Queue status</h4>
@@ -862,14 +866,12 @@ footer .legal{font-size:.72rem;max-width:70ch;line-height:1.6}
     $("#winBar").style.width=pct+"%";
     $("#urgencyBar").classList.toggle("low",left<10*60*1000);
 
-    // sidebar mirror
     const mins=Math.ceil(left/60000);
     $("#poolTimer").textContent = mins>=60
       ? Math.floor(mins/60)+"h "+pad(mins%60)+"m"
       : mins+"m";
 
-    // pool slowly drains with time
-    const drain = (1.35*(1-left/WINDOW_MS)).toFixed(2);
+    const drain = 1.35*(1-left/WINDOW_MS);
     $("#poolLeft").textContent = Math.max(0.05,1.35-drain).toFixed(2).replace(/0$/,"")+"M R$";
   }
   tickWindow();
@@ -1176,24 +1178,6 @@ footer .legal{font-size:.72rem;max-width:70ch;line-height:1.6}
     online+=rnd(-40,60);
     $("#onlineCount").textContent=online.toLocaleString();
   },2600);
-
-  /* ---------- ad rotation ---------- */
-  const ADS=[
-    {t:"Build a Tycoon. Get Rich Fast.",s:"Play free — no download required",b:"Play Now",st:"Robux Rewards Club",ss:"Complete 3 offers, get 5,000 R$ credited."},
-    {t:"Ship a Game in One Weekend.",s:"Free engine, zero install",b:"Start",st:"Daily R$ Drops",ss:"New codes posted every morning at 9am."},
-    {t:"Trade Skins Safely.",s:"Escrow on every deal",b:"Browse",st:"Premium Accounts",ss:"Verified drops with full inventory access."}
-  ];
-  let ai=0;
-  setInterval(()=>{
-    ai=(ai+1)%ADS.length;
-    const a=ADS[ai];
-    $("#leadTitle").textContent=a.t;
-    $("#leadSub").textContent=a.s;
-    $("#leadBtn").textContent=a.b;
-    $("#sideTitle").textContent=a.st;
-    $("#sideSub").textContent=a.ss;
-    $$(".ad-dots b").forEach((d,i)=>d.classList.toggle("on",i===ai));
-  },5200);
 
   /* ---------- faq ---------- */
   $$(".qa button").forEach(btn=>{
