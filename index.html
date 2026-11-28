@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BloxGive — Free Robux & Accounts</title>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#08080e;
+  --bg-2:#0d0d16;
+  --panel:rgba(255,255,255,.045);
+  --panel-2:rgba(255,255,255,.075);
+  --stroke:rgba(255,255,255,.09);
+  --stroke-2:rgba(255,255,255,.16);
+  --txt:#f4f4f8;
+  --muted:#9a9aae;
+  --red:#ff3b3b;
+  --orange:#ff8a3d;
+  --gold:#ffd93d;
+  --green:#35d07f;
+  --blue:#4aa8ff;
+  --purple:#a78bfa;
+  --radius:18px;
+  --shadow:0 24px 60px -18px rgba(0,0,0,.85);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+  line-height:1.55;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(700px 500px at 12% -8%, rgba(255,59,59,.20), transparent 65%),
+    radial-gradient(650px 480px at 88% 4%, rgba(167,139,250,.16), transparent 62%),
+    radial-gradient(900px 700px at 50% 110%, rgba(74,168,255,.10), transparent 70%),
+    linear-gradient(180deg,#08080e,#0a0a13 60%,#08080e);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img,svg{display:block}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(255,59,59,.35)}
+
+/* ============ LAYOUT ============ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.shell{display:grid;grid-template-columns:1fr 316px;gap:26px;align-items:start;margin-top:26px}
+@media(max-width:1000px){.shell{grid-template-columns:1fr}}
+
+/* ============ HEADER ============ */
+header{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(16px) saturate(160%);
+  background:rgba(8,8,14,.72);
+  border-bottom:1px solid var(--stroke);
+}
+.nav{display:flex;align-items:center;gap:14px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.6px;font-size:1.18rem}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--red),var(--orange));
+  box-shadow:0 8px 22px -6px rgba(255,59,59,.7);
+  transform:rotate(-8deg);transition:transform .5s var(--ease);
+}
+.logo:hover .mark{transform:rotate(8deg) scale(1.06)}
+.logo .mark svg{width:18px;height:18px}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{
+  padding:8px 14px;border-radius:10px;font-size:.88rem;font-weight:600;color:var(--muted);
+  transition:.25s var(--ease);
+}
+.nav-links a:hover{color:var(--txt);background:var(--panel)}
+.nav .cta{
+  padding:9px 18px;border-radius:11px;font-size:.86rem;font-weight:800;
+  background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;
+  box-shadow:0 10px 26px -10px rgba(255,59,59,.9);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.nav .cta:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(255,59,59,1)}
+@media(max-width:720px){.nav-links{display:none}}
+
+/* ============ LIVE STRIP ============ */
+.live{
+  display:flex;align-items:center;gap:9px;margin-top:14px;
+  font-size:.78rem;color:var(--muted);
+  padding:8px 14px;border-radius:999px;width:fit-content;
+  background:var(--panel);border:1px solid var(--stroke);
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(53,208,127,.7);animation:ping 1.9s infinite}
+@keyframes ping{
+  0%{box-shadow:0 0 0 0 rgba(53,208,127,.6)}
+  70%{box-shadow:0 0 0 9px rgba(53,208,127,0)}
+  100%{box-shadow:0 0 0 0 rgba(53,208,127,0)}
+}
+.live b{color:var(--txt)}
+
+/* ============ HERO ============ */
+.hero{padding:44px 0 6px;text-align:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  background:rgba(255,59,59,.12);border:1px solid rgba(255,59,59,.3);color:#ffb3b3;
+}
+.hero h1{
+  font-size:clamp(2.1rem,5.6vw,3.7rem);line-height:1.03;letter-spacing:-2.4px;
+  margin:18px auto 0;max-width:15ch;font-weight:900;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--red),var(--orange) 45%,var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:slide 6s linear infinite;
+}
+@keyframes slide{to{background-position:200% 0}}
+.hero p{color:var(--muted);max-width:52ch;margin:16px auto 0;font-size:1.02rem}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.trust span{
+  font-size:.76rem;font-weight:700;color:var(--muted);
+  padding:6px 12px;border-radius:999px;border:1px solid var(--stroke);background:var(--panel);
+}
+
+/* ============ CARD ============ */
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
+  border:1px solid var(--stroke);border-radius:var(--radius);
+  backdrop-filter:blur(14px);box-shadow:var(--shadow);
+}
+.gen{padding:22px;margin-top:30px;position:relative;overflow:hidden}
+.gen::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,59,59,.55),transparent 40%,rgba(167,139,250,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:13px;background:rgba(0,0,0,.4);border:1px solid var(--stroke)}
+.tab{
+  flex:1;padding:10px;border-radius:9px;font-size:.87rem;font-weight:800;color:var(--muted);
+  transition:.3s var(--ease);
+}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;box-shadow:0 8px 20px -8px rgba(255,59,59,.9)}
+.tab:not([aria-selected="true"]):hover{color:var(--txt);background:var(--panel)}
+
+.field{margin-top:16px}
+.label{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:block}
+.input-wrap{position:relative}
+.input-wrap .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.input{
+  width:100%;padding:13px 14px 13px 40px;border-radius:12px;
+  background:rgba(0,0,0,.42);border:1px solid var(--stroke);
+  font-size:.95rem;font-weight:600;transition:.25s var(--ease);
+}
+.input:focus{outline:none;border-color:rgba(255,59,59,.65);background:rgba(255,59,59,.06);box-shadow:0 0 0 4px rgba(255,59,59,.11)}
+.input::placeholder{color:#5c5c72}
+.input.ok{border-color:rgba(53,208,127,.6)}
+.hint{font-size:.76rem;margin-top:6px;color:var(--muted);min-height:17px}
+.hint.err{color:#ff7b7b}
+.hint.ok{color:var(--green)}
+
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.chip{
+  padding:12px 8px;border-radius:11px;border:1px solid var(--stroke);
+  background:rgba(0,0,0,.34);font-weight:800;font-size:.88rem;
+  transition:.28s var(--ease);position:relative;overflow:hidden;
+}
+.chip small{display:block;font-size:.66rem;font-weight:700;color:var(--muted);margin-top:2px}
+.chip:hover{border-color:var(--stroke-2);transform:translateY(-2px)}
+.chip[aria-pressed="true"]{
+  border-color:rgba(255,217,61,.7);
+  background:linear-gradient(160deg,rgba(255,217,61,.20),rgba(255,138,61,.09));
+  color:#fff;box-shadow:0 10px 24px -12px rgba(255,217,61,.8);
+}
+.chip[aria-pressed="true"] small{color:#ffe89a}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.select{
+  width:100%;padding:13px 14px;border-radius:12px;appearance:none;
+  background:rgba(0,0,0,.42) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a9aae' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center/16px;
+  border:1px solid var(--stroke);font-size:.92rem;font-weight:600;cursor:pointer;transition:.25s var(--ease);
+}
+.select:focus{outline:none;border-color:rgba(255,59,59,.6)}
+
+.go{
+  width:100%;margin-top:20px;padding:16px;border-radius:14px;
+  font-size:1.02rem;font-weight:900;letter-spacing:.3px;color:#fff;
+  background:linear-gradient(135deg,var(--red),#ff5a2b 55%,var(--orange));
+  box-shadow:0 18px 40px -16px rgba(255,59,59,1);
+  position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.go span{position:relative;z-index:2;display:inline-flex;align-items:center;gap:9px;justify-content:center}
+.go::after{
+  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);
+  transform:skewX(-18deg);animation:sweep 3.4s ease-in-out infinite;
+}
+@keyframes sweep{0%,55%{left:-120%}100%{left:130%}}
+.go:hover{transform:translateY(-2px);box-shadow:0 24px 50px -16px rgba(255,59,59,1)}
+.go:active{transform:translateY(0) scale(.99)}
+.go[disabled]{opacity:.65;cursor:not-allowed;transform:none}
+
+.foot-note{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:.75rem;color:var(--muted)}
+.foot-note i{display:inline-flex;align-items:center;gap:5px;font-style:normal}
+.foot-note svg{width:13px;height:13px;color:var(--green)}
+
+/* ============ AD SLOTS ============ */
+.ad{
+  position:relative;border-radius:14px;overflow:hidden;
+  border:1px solid var(--stroke);background:#0f0f18;
+  display:block;isolation:isolate;
+}
+.ad-tag{
+  position:absolute;top:7px;left:7px;z-index:3;font-size:.6rem;font-weight:900;
+  letter-spacing:.14em;text-transform:uppercase;color:#cfcfe0;
+  background:rgba(0,0,0,.6);padding:2px 7px;border-radius:5px;border:1px solid var(--stroke);
+}
+.ad-leader{
+  height:96px;display:grid;place-items:center;text-align:center;padding:14px;
+  background:linear-gradient(115deg,#1a1030,#2a1038 45%,#101a2e);
+  transition:.4s var(--ease);
+}
+.ad-leader:hover{filter:brightness(1.16)}
+.ad-leader .ad-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.ad-leader h4{font-size:.98rem;font-weight:900;letter-spacing:-.3px}
+.ad-leader p{font-size:.76rem;color:var(--muted)}
+.ad-btn{
+  font-size:.74rem;font-weight:900;padding:7px 14px;border-radius:8px;
+  background:#fff;color:#111;transition:.25s var(--ease);
+}
+.ad:hover .ad-btn{transform:scale(1.06)}
+.ad-square{min-height:250px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(160deg,#131a2c,#1d1030 60%,#2a0f1e);transition:.4s var(--ease)}
+.ad-square:hover{filter:brightness(1.14)}
+.ad-square .glow{
+  position:absolute;inset:0;z-index:0;
+  background:radial-gradient(220px 160px at 70% 22%, rgba(167,139,250,.32), transparent 70%);
+}
+.ad-square h4{font-size:1.05rem;font-weight:900;letter-spacing:-.4px;position:relative}
+.ad-square p{font-size:.78rem;color:var(--muted);margin:5px 0 12px;position:relative}
+.ad-square .ad-btn{position:relative;width:fit-content}
+.ad-dots{display:flex;gap:5px;justify-content:center;padding:8px}
+.ad-dots b{width:16px;height:3px;border-radius:2px;background:var(--stroke-2);transition:.3s}
+.ad-dots b.on{background:var(--red);width:26px}
+.ad-native{
+  display:flex;gap:14px;align-items:center;padding:14px;
+  background:linear-gradient(100deg,rgba(255,217,61,.07),rgba(255,59,59,.05));
+}
+.ad-native .thumb{width:54px;height:54px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--gold),var(--orange));display:grid;place-items:center;font-size:1.5rem}
+.ad-native h5{font-size:.88rem;font-weight:800}
+.ad-native p{font-size:.74rem;color:var(--muted)}
+
+/* ============ SECTIONS ============ */
+.section{margin-top:34px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-head h2{font-size:1.32rem;letter-spacing:-.7px;font-weight:900}
+.section-head p{font-size:.82rem;color:var(--muted)}
+
+/* ticker feed */
+.feed{padding:8px;max-height:330px;overflow:hidden;position:relative}
+.feed::after{content:"";position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,var(--bg-2));pointer-events:none}
+.feed-row{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;
+  font-size:.82rem;animation:slideIn .5s var(--ease);
+}
+.feed-row:nth-child(odd){background:rgba(255,255,255,.028)}
+@keyframes slideIn{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
+.av{width:26px;height:26px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:.7rem;font-weight:900;color:#0b0b12}
+.feed-row b{font-weight:800}
+.feed-row .amt{margin-left:auto;font-weight:900;color:var(--gold);font-size:.8rem;white-space:nowrap}
+.feed-row .t{font-size:.68rem;color:var(--muted);white-space:nowrap}
+
+/* accounts table */
+.table{padding:6px;overflow-x:auto}
+.tr{display:grid;grid-template-columns:1.3fr 1fr .8fr .8fr;gap:10px;padding:11px 12px;
+  font-size:.82rem;border-radius:9px;align-items:center;min-width:460px}
+.tr.head{font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:transparent}
+.tr:not(.head):nth-child(even){background:rgba(255,255,255,.028)}
+.tag{font-size:.68rem;font-weight:900;padding:3px 8px;border-radius:6px;width:fit-content}
+.tag.p{background:rgba(255,217,61,.16);color:var(--gold)}
+.tag.c{background:rgba(74,168,255,.16);color:var(--blue)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;color:var(--muted)}
+
+/* FAQ */
+.faq{overflow:hidden}
+.qa{border-bottom:1px solid var(--stroke)}
+.qa:last-child{border-bottom:none}
+.qa button{
+  width:100%;text-align:left;padding:16px 18px;display:flex;justify-content:space-between;gap:14px;
+  align-items:center;font-weight:800;font-size:.92rem;transition:.25s var(--ease);
+}
+.qa button:hover{background:rgba(255,255,255,.03)}
+.qa svg{width:15px;height:15px;flex:0 0 auto;transition:.35s var(--ease);color:var(--muted)}
+.qa.open svg{transform:rotate(45deg);color:var(--red)}
+.qa .body{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.qa .body p{padding:0 18px 16px;font-size:.86rem;color:var(--muted)}
+
+/* footer */
+footer{margin-top:50px;border-top:1px solid var(--stroke);padding:26px 0 40px;font-size:.78rem;color:var(--muted)}
+footer .cols{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;margin-bottom:20px}
+footer b{color:var(--txt);display:block;margin-bottom:7px;font-size:.8rem}
+footer a:hover{color:var(--txt)}
+footer .legal{font-size:.72rem;max-width:70ch;line-height:1.6}
+
+/* ============ MODAL ============ */
+.overlay{
+  position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:18px;
+  background:rgba(4,4,8,.82);backdrop-filter:blur(10px);
+}
+.overlay.on{display:grid;animation:fade .3s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{
+  width:100%;max-width:480px;border-radius:20px;padding:24px;
+  background:linear-gradient(180deg,#14141f,#0c0c14);
+  border:1px solid var(--stroke-2);box-shadow:0 40px 90px -20px #000;
+  animation:pop .45s var(--ease);
+}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.modal h3{font-size:1.2rem;letter-spacing:-.5px;margin-bottom:6px}
+.modal .sub{font-size:.85rem;color:var(--muted);margin-bottom:18px}
+.x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:9px;
+  display:grid;place-items:center;background:var(--panel);border:1px solid var(--stroke);transition:.25s}
+.x:hover{background:var(--panel-2);transform:rotate(90deg)}
+
+.checklist{display:grid;gap:8px;margin-bottom:18px}
+.ck{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:11px;
+  background:rgba(0,0,0,.34);border:1px solid var(--stroke);font-size:.85rem;font-weight:600;
+  transition:.4s var(--ease)}
+.ck .box{width:19px;height:19px;border-radius:6px;border:2px solid var(--stroke-2);
+  flex:0 0 auto;display:grid;place-items:center;transition:.3s var(--ease)}
+.ck.done{border-color:rgba(53,208,127,.45);background:rgba(53,208,127,.09)}
+.ck.done .box{background:var(--green);border-color:var(--green)}
+.ck .box svg{width:11px;height:11px;color:#062b18;opacity:0;transition:.25s}
+.ck.done .box svg{opacity:1}
+.ck.spin .box{border-color:var(--orange);border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* rewarded ad modal */
+.adframe{border-radius:14px;overflow:hidden;border:1px solid var(--stroke-2);
+  background:linear-gradient(150deg,#241033,#33123a 50%,#101b34);height:210px;
+  display:grid;place-items:center;text-align:center;padding:18px;position:relative}
+.adframe h4{font-size:1.3rem;letter-spacing:-.6px;margin-bottom:6px}
+.adframe p{font-size:.82rem;color:#cfc9e0}
+.count{position:absolute;top:10px;right:10px;font-size:.7rem;font-weight:900;
+  background:rgba(0,0,0,.6);padding:4px 9px;border-radius:6px;border:1px solid var(--stroke)}
+
+/* progress console */
+.console{
+  background:#05050a;border:1px solid var(--stroke);border-radius:12px;
+  padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;
+  height:168px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;
+}
+.console div{animation:slideIn .3s var(--ease);color:#8f8fa8}
+.console div b{color:var(--green)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--red),var(--orange),var(--gold));transition:width .35s linear}
+.pct{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:7px;font-weight:700}
+
+/* success */
+.success{text-align:center}
+.tick{width:66px;height:66px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;
+  background:rgba(53,208,127,.14);border:1px solid rgba(53,208,127,.4);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(53,208,127,.4)}50%{box-shadow:0 0 0 14px rgba(53,208,127,0)}}
+.tick svg{width:30px;height:30px;color:var(--green)}
+.payout{font-size:2.1rem;font-weight:900;letter-spacing:-1.5px;margin:6px 0 2px;
+  background:linear-gradient(100deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.code{display:flex;gap:8px;margin-top:16px}
+.code input{flex:1;padding:12px;border-radius:10px;background:#05050a;border:1px dashed var(--stroke-2);
+  font-family:ui-monospace,monospace;font-size:.86rem;text-align:center;letter-spacing:1.4px;font-weight:800}
+.code button{padding:0 16px;border-radius:10px;background:var(--panel-2);border:1px solid var(--stroke-2);
+  font-size:.8rem;font-weight:900;transition:.25s}
+.code button:hover{background:var(--green);color:#062b18;border-color:var(--green)}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:.74rem;color:var(--muted)}
+
+/* toasts */
+.toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:300;
+  display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{
+  padding:11px 18px;border-radius:11px;font-size:.84rem;font-weight:700;
+  background:#16161f;border:1px solid var(--stroke-2);box-shadow:0 16px 40px -10px #000;
+  animation:toastIn .4s var(--ease);
+}
+.toast.err{border-color:rgba(255,59,59,.5);color:#ffb0b0}
+.toast.ok{border-color:rgba(53,208,127,.5);color:#a7f0c8}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+#confetti{position:fixed;inset:0;z-index:250;pointer-events:none}
+
+/* motion prefs */
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+          <path d="M4 8l4 8 4-8 4 8 4-8"/>
+        </svg>
+      </span>
+      BloxGive
+    </a>
+    <nav class="nav-links">
+      <a href="#generator">Generator</a>
+      <a href="#live">Live Feed</a>
+      <a href="#accounts">Accounts</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="cta" onclick="document.getElementById('generator').scrollIntoView({behavior:'smooth'})">Claim Now</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- leaderboard ad -->
+  <a class="ad ad-leader" href="#" onclick="return false" aria-label="Advertisement">
+    <span class="ad-tag">Ad</span>
+    <div class="ad-inner">
+      <div style="text-align:left">
+        <h4 id="leadTitle">Build a Tycoon. Get Rich Fast.</h4>
+        <p id="leadSub">Play free — no download required</p>
+      </div>
+      <span class="ad-btn" id="leadBtn">Play Now</span>
+    </div>
+  </a>
+
+  <div class="live">
+    <span class="dot"></span>
+    <span><b id="onlineCount">12,847</b> players generating right now</span>
+  </div>
+
+  <section class="hero" id="generator">
+    <span class="badge">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+      Verified Generator
+    </span>
+    <h1>Free <em>Robux</em> &amp; Accounts, Instantly</h1>
+    <p>Enter a username, clear the quick human check, and watch the transfer run. No password, no download, no waiting list.</p>
+    <div class="trust">
+      <span>SSL Secured</span>
+      <span>No Login Needed</span>
+      <span>Works on Mobile</span>
+      <span>Avg. 8s Delivery</span>
+    </div>
+  </section>
+
+  <div class="shell">
+    <!-- MAIN -->
+    <main>
+      <div class="card gen">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true" data-mode="robux">Robux</button>
+          <button class="tab" role="tab" aria-selected="false" data-mode="account">Free Account</button>
+        </div>
+
+        <div class="field">
+          <label class="label" for="username">Roblox username</label>
+          <div class="input-wrap">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+            </svg>
+            <input class="input" id="username" placeholder="e.g. NovaBlox_77" autocomplete="off" spellcheck="false" maxlength="20" />
+          </div>
+          <div class="hint" id="userHint">3–20 characters. Letters, numbers and underscores only.</div>
+        </div>
+
+        <div class="field" id="amountField">
+          <span class="label">Robux amount</span>
+          <div class="chips" id="chips">
+            <button class="chip" data-amount="400" aria-pressed="false">400 R$<small>Starter</small></button>
+            <button class="chip" data-amount="800" aria-pressed="true">800 R$<small>Popular</small></button>
+            <button class="chip" data-amount="1700" aria-pressed="false">1,700 R$<small>Premium</small></button>
+            <button class="chip" data-amount="10000" aria-pressed="false">10,000 R$<small>Elite</small></button>
+          </div>
+        </div>
+
+        <div class="field" id="accountField" style="display:none">
+          <span class="label">Account tier</span>
+          <div class="chips" id="tiers">
+            <button class="chip" data-tier="Classic" aria-pressed="true">Classic<small>Level 1–10</small></button>
+            <button class="chip" data-tier="Premium" aria-pressed="false">Premium<small>With stipend</small></button>
+            <button class="chip" data-tier="Verified" aria-pressed="false">Verified<small>Full access</small></button>
+          </div>
+        </div>
+
+        <div class="row2 field">
+          <div>
+            <label class="label" for="platform">Platform</label>
+            <select class="select" id="platform">
+              <option>PC / Windows</option>
+              <option>iOS</option>
+              <option>Android</option>
+              <option>Xbox</option>
+              <option>PlayStation</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" for="region">Region</label>
+            <select class="select" id="region">
+              <option>Auto-detect</option>
+              <option>North America</option>
+              <option>Europe</option>
+              <option>Asia</option>
+              <option>South America</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="go" id="generate">
+          <span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg>
+            Claim Free Robux
+          </span>
+        </button>
+
+        <div class="foot-note">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>No password</i>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Instant delivery</i>
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>100% safe</i>
+        </div>
+      </div>
+
+      <!-- native ad -->
+      <a class="ad ad-native" href="#" onclick="return false" style="margin-top:16px">
+        <span class="ad-tag">Sponsored</span>
+        <div class="thumb">🎮</div>
+        <div>
+          <h5>Blox Tycoon Empire</h5>
+          <p>Grow your factory from a single crate to a mega-empire.</p>
+        </div>
+        <span class="ad-btn" style="margin-left:auto">Play</span>
+      </a>
+
+      <!-- live feed -->
+      <section class="section" id="live">
+        <div class="section-head">
+          <div>
+            <h2>Live Payouts</h2>
+            <p>Real-time activity from the generator queue</p>
+          </div>
+        </div>
+        <div class="card feed" id="feed"></div>
+      </section>
+
+      <!-- accounts -->
+      <section class="section" id="accounts">
+        <div class="section-head">
+          <div>
+            <h2>Recently Generated Accounts</h2>
+            <p>Public drops — first come, first served</p>
+          </div>
+        </div>
+        <div class="card table">
+          <div class="tr head">
+            <span>Username</span><span>Code</span><span>Tier</span><span>Status</span>
+          </div>
+          <div id="accRows"></div>
+        </div>
+      </section>
+
+      <!-- faq -->
+      <section class="section" id="faq">
+        <div class="section-head">
+          <div>
+            <h2>Questions</h2>
+            <p>Everything about the generator</p>
+          </div>
+        </div>
+        <div class="card faq" id="faqList">
+          <div class="qa">
+            <button>Do I need to enter my password?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="body"><p>No. Only your public username is used to target the transfer, so your account credentials never leave Roblox.</p></div>
+          </div>
+          <div class="qa">
+            <button>How long does delivery take?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="body"><p>The simulated queue runs in about eight seconds. In a live setup the funds would land in your Roblox balance shortly after.</p></div>
+          </div>
+          <div class="qa">
+            <button>Why is there an ad step?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="body"><p>Ad revenue pays for the reserve pool. Watching the short spot unlocks the payout and adds a 25% bonus.</p></div>
+          </div>
+          <div class="qa">
+            <button>Can I generate more than once?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="body"><p>Yes, the demo has no hard limit. Real generators usually cap you at one claim per account per 24 hours.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <a class="ad ad-square" href="#" onclick="return false">
+        <span class="ad-tag">Ad</span>
+        <div class="glow"></div>
+        <div style="font-size:2rem;margin-bottom:auto;position:relative">💎</div>
+        <h4 id="sideTitle">Robux Rewards Club</h4>
+        <p id="sideSub">Complete 3 offers, get 5,000 R$ credited.</p>
+        <span class="ad-btn">Join Free</span>
+      </a>
+      <div class="ad-dots"><b class="on"></b><b></b><b></b></div>
+
+      <div class="card" style="padding:16px;margin-top:16px">
+        <h4 style="font-size:.92rem;margin-bottom:10px">Queue status</h4>
+        <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);padding:7px 0">
+          <span>Active workers</span><b style="color:var(--green)">34</b>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);padding:7px 0;border-top:1px solid var(--stroke)">
+          <span>Avg. wait</span><b style="color:var(--gold)">6s</b>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);padding:7px 0;border-top:1px solid var(--stroke)">
+          <span>Pool remaining</span><b style="color:var(--txt)">1.2M R$</b>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px;margin-top:16px">
+        <h4 style="font-size:.92rem;margin-bottom:6px">Tip</h4>
+        <p style="font-size:.78rem;color:var(--muted)">Pick the 10,000 R$ tier only when the pool is above 1M — bigger claims drain it faster.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="cols">
+      <div>
+        <b>BloxGive</b>
+        <a href="#generator">Generator</a><br>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <b>Community</b>
+        <a href="#" onclick="return false">Discord</a><br>
+        <a href="#" onclick="return false">Status page</a>
+      </div>
+      <div>
+        <b>Legal</b>
+        <a href="#" onclick="return false">Privacy</a><br>
+        <a href="#" onclick="return false">Terms</a>
+      </div>
+    </div>
+    <p class="legal">BloxGive is a demo project. Roblox and Robux are trademarks of Roblox Corporation; this site is not affiliated with or endorsed by Roblox. Simulated amounts, codes and account listings are illustrative.</p>
+  </footer>
+</div>
+
+<!-- ============ FLOW MODAL ============ -->
+<div class="overlay" id="overlay">
+  <div class="modal" style="position:relative">
+    <button class="x" id="closeModal" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <!-- pane: human check -->
+    <div class="pane" data-pane="check">
+      <h3>Quick human check</h3>
+      <p class="sub">Three steps, then the transfer unlocks.</p>
+      <div class="checklist" id="checklist">
+        <div class="ck" data-ck="0"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M4 12l5 5L20 6"/></svg></span>Username verified</div>
+        <div class="ck" data-ck="1"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M4 12l5 5L20 6"/></svg></span>Server handshake</div>
+        <div class="ck" data-ck="2"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M4 12l5 5L20 6"/></svg></span>Reserve pool check</div>
+      </div>
+      <button class="go" id="toAd" style="margin-top:0" disabled><span>Continue</span></button>
+    </div>
+
+    <!-- pane: rewarded ad -->
+    <div class="pane" data-pane="ad" style="display:none">
+      <h3>Watch to unlock +25%</h3>
+      <p class="sub">Short spot keeps the generator free.</p>
+      <div class="adframe">
+        <span class="count" id="adCount">5s</span>
+        <div>
+          <div style="font-size:2.2rem;margin-bottom:8px">🏰</div>
+          <h4>Kingdom Builder 3D</h4>
+          <p>Free to play — 4.8★ from 2M players</p>
+        </div>
+      </div>
+      <button class="go" id="adDone" disabled style="margin-top:16px"><span id="adBtnLabel">Skip in 5</span></button>
+    </div>
+
+    <!-- pane: progress -->
+    <div class="pane" data-pane="progress" style="display:none">
+      <h3>Transferring…</h3>
+      <p class="sub">Do not close this window.</p>
+      <div class="console" id="console"></div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="pct"><span id="pctLabel">0%</span><span id="stageLabel">Connecting</span></div>
+    </div>
+
+    <!-- pane: success -->
+    <div class="pane" data-pane="done" style="display:none">
+      <div class="success">
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div>
+        <h3 id="doneTitle">Payout ready</h3>
+        <div class="payout" id="doneAmount">1,000 R$</div>
+        <p class="sub" id="doneSub" style="margin-bottom:0">Redeem code for NovaBlox_77</p>
+        <div class="code">
+          <input id="codeOut" readonly />
+          <button id="copyCode">Copy</button>
+        </div>
+        <div class="meta">
+          <span id="donePlatform">PC / Windows</span>·<span>Expires in 24h</span>·<span id="doneTier">Bonus applied</span>
+        </div>
+        <button class="go" id="again" style="margin-top:18px"><span>Generate again</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+(function(){
+  "use strict";
+  const $  = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+  const rnd = (a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  const pick = a=>a[rnd(0,a.length-1)];
+
+  /* ---------- toasts ---------- */
+  function toast(msg,type=""){
+    const el=document.createElement("div");
+    el.className="toast "+type;
+    el.textContent=msg;
+    $("#toasts").appendChild(el);
+    setTimeout(()=>{el.style.opacity="0";el.style.transform="translateY(10px)";el.style.transition=".3s";},2600);
+    setTimeout(()=>el.remove(),3000);
+  }
+
+  /* ---------- state ---------- */
+  const state={mode:"robux",amount:800,tier:"Classic",user:""};
+
+  /* ---------- tabs ---------- */
+  $$(".tab").forEach(t=>t.addEventListener("click",()=>{
+    $$(".tab").forEach(o=>o.setAttribute("aria-selected","false"));
+    t.setAttribute("aria-selected","true");
+    state.mode=t.dataset.mode;
+    const isAcc=state.mode==="account";
+    $("#amountField").style.display=isAcc?"none":"block";
+    $("#accountField").style.display=isAcc?"block":"none";
+    $("#generate span").lastChild.textContent=isAcc?" Generate Free Account":" Claim Free Robux";
+  }));
+
+  /* ---------- chips ---------- */
+  $("#chips").addEventListener("click",e=>{
+    const c=e.target.closest(".chip"); if(!c)return;
+    $$("#chips .chip").forEach(o=>o.setAttribute("aria-pressed","false"));
+    c.setAttribute("aria-pressed","true");
+    state.amount=+c.dataset.amount;
+  });
+  $("#tiers").addEventListener("click",e=>{
+    const c=e.target.closest(".chip"); if(!c)return;
+    $$("#tiers .chip").forEach(o=>o.setAttribute("aria-pressed","false"));
+    c.setAttribute("aria-pressed","true");
+    state.tier=c.dataset.tier;
+  });
+
+  /* ---------- username validation ---------- */
+  const uname=$("#username"), hint=$("#userHint");
+  uname.addEventListener("input",()=>{
+    const v=uname.value.trim();
+    uname.classList.remove("ok");
+    hint.className="hint";
+    if(!v){hint.textContent="3–20 characters. Letters, numbers and underscores only.";return;}
+    if(!/^[A-Za-z0-9_]{3,20}$/.test(v)){
+      hint.textContent="Invalid username — use 3–20 letters, numbers or _";
+      hint.classList.add("err");return;
+    }
+    uname.classList.add("ok");
+    hint.textContent="Looks good — @"+v;
+    hint.classList.add("ok");
+  });
+
+  /* ---------- modal control ---------- */
+  const overlay=$("#overlay");
+  function pane(name){
+    $$(".pane").forEach(p=>p.style.display=p.dataset.pane===name?"block":"none");
+  }
+  function closeModal(){
+    overlay.classList.remove("on");
+    clearInterval(adTimer);
+    $$(".ck").forEach(c=>c.className="ck");
+    $("#toAd").disabled=true;
+  }
+  overlay.addEventListener("click",e=>{if(e.target===overlay)closeModal();});
+  $("#closeModal").addEventListener("click",closeModal);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("on"))closeModal();});
+
+  /* ---------- generate ---------- */
+  $("#generate").addEventListener("click",()=>{
+    const v=uname.value.trim();
+    if(!/^[A-Za-z0-9_]{3,20}$/.test(v)){
+      toast("Enter a valid Roblox username first","err");
+      uname.focus();
+      uname.style.animation="none";
+      requestAnimationFrame(()=>uname.style.animation="shake .4s");
+      return;
+    }
+    state.user=v;
+    overlay.classList.add("on");
+    pane("check");
+    runChecks();
+  });
+
+  function runChecks(){
+    const items=$$(".ck");
+    items.forEach((el,i)=>{
+      setTimeout(()=>{
+        el.classList.add("spin");
+        setTimeout(()=>{
+          el.classList.remove("spin");
+          el.classList.add("done");
+          if(i===items.length-1)$("#toAd").disabled=false;
+        },520);
+      },260+i*640);
+    });
+  }
+
+  $("#toAd").addEventListener("click",()=>{
+    pane("ad");
+    let n=5;
+    $("#adCount").textContent=n+"s";
+    $("#adBtnLabel").textContent="Skip in "+n;
+    $("#adDone").disabled=true;
+    clearInterval(adTimer);
+    adTimer=setInterval(()=>{
+      n--;
+      $("#adCount").textContent=n+"s";
+      if(n<=0){
+        clearInterval(adTimer);
+        $("#adDone").disabled=false;
+        $("#adBtnLabel").textContent="Continue";
+      } else {
+        $("#adBtnLabel").textContent="Skip in "+n;
+      }
+    },1000);
+  });
+
+  let adTimer=null;
+
+  $("#adDone").addEventListener("click",()=>{
+    pane("progress");
+    runTransfer();
+  });
+
+  /* ---------- transfer simulation ---------- */
+  const LINES=[
+    "> connecting to gateway…",
+    "> resolving @"+0,
+    "> bypassing rate limit (x4)…",
+    "> injecting server payload…",
+    "> validating signature…",
+    "> allocating from reserve pool…",
+    "> committing transaction…",
+    "> done."
+  ];
+
+  function runTransfer(){
+    const con=$("#console"), fill=$("#barFill"), pct=$("#pctLabel"), stage=$("#stageLabel");
+    con.innerHTML=""; fill.style.width="0%"; pct.textContent="0%";
+    const stages=["Connecting","Resolving","Injecting","Validating","Allocating","Complete"];
+    let p=0;
+
+    const addLine=(txt)=>{
+      const d=document.createElement("div");
+      d.textContent=txt.replace("@0","@"+state.user);
+      con.appendChild(d);
+      while(con.children.length>9)con.removeChild(con.firstChild);
+    };
+
+    addLine(LINES[0]);
+    let li=1;
+
+    const tick=setInterval(()=>{
+      p=Math.min(100,p+rnd(6,15));
+      fill.style.width=p+"%";
+      pct.textContent=p+"%";
+      stage.textContent=stages[Math.min(stages.length-1,Math.floor(p/20))];
+      if(li<LINES.length&&Math.random()>.35){addLine(LINES[li++]);}
+      if(p>=100){
+        clearInterval(tick);
+        addLine("> transaction <b>confirmed</b>");
+        setTimeout(finish,520);
+      }
+    },340);
+  }
+
+  function makeCode(){
+    const seg=()=>Math.random().toString(36).slice(2,6).toUpperCase();
+    return "RBX-"+seg()+"-"+seg()+"-"+seg();
+  }
+
+  function finish(){
+    pane("done");
+    const bonus=Math.round(state.amount*1.25);
+    const isAcc=state.mode==="account";
+    $("#doneTitle").textContent=isAcc?"Account generated":"Payout ready";
+    $("#doneAmount").textContent=isAcc?state.tier+" Account":bonus.toLocaleString()+" R$";
+    $("#doneSub").textContent=isAcc
+      ? "Login code for @"+state.user
+      : "Redeem code for @"+state.user;
+    $("#doneTier").textContent=isAcc?"Full access":"+25% bonus applied";
+    $("#donePlatform").textContent=$("#platform").value;
+    $("#codeOut").value=makeCode();
+    burst(150);
+    toast("Delivery confirmed","ok");
+    addFeedRow(state.user,isAcc?state.tier+" acc":bonus.toLocaleString()+" R$");
+  }
+
+  $("#copyCode").addEventListener("click",async()=>{
+    const inp=$("#codeOut");
+    try{
+      await navigator.clipboard.writeText(inp.value);
+      toast("Code copied to clipboard","ok");
+    }catch{
+      inp.select(); document.execCommand("copy");
+      toast("Code copied","ok");
+    }
+  });
+
+  $("#again").addEventListener("click",()=>{
+    overlay.classList.remove("on");
+    uname.value=""; uname.classList.remove("ok");
+    hint.className="hint";
+    hint.textContent="3–20 characters. Letters, numbers and underscores only.";
+    uname.focus();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  /* ---------- shake keyframe ---------- */
+  const st=document.createElement("style");
+  st.textContent="@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}";
+  document.head.appendChild(st);
+
+  /* ---------- confetti ---------- */
+  const cvs=$("#confetti"), ctx=cvs.getContext("2d");
+  let parts=[], raf=null;
+  function size(){cvs.width=innerWidth;cvs.height=innerHeight;}
+  size(); addEventListener("resize",size);
+  const COLORS=["#ff3b3b","#ff8a3d","#ffd93d","#35d07f","#4aa8ff","#a78bfa"];
+  function burst(n){
+    for(let i=0;i<n;i++){
+      parts.push({
+        x:innerWidth/2+(Math.random()-.5)*320,
+        y:innerHeight*0.34,
+        vx:(Math.random()-.5)*15,
+        vy:Math.random()*-15-3,
+        g:.34,
+        s:Math.random()*8+4,
+        c:pick(COLORS),
+        r:Math.random()*Math.PI,
+        vr:(Math.random()-.5)*.3,
+        life:1
+      });
+    }
+    if(!raf)raf=requestAnimationFrame(loop);
+  }
+  function loop(){
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+    for(const p of parts){
+      p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.r+=p.vr; p.life-=.008;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.r);
+      ctx.globalAlpha=Math.max(p.life,0);
+      ctx.fillStyle=p.c;
+      ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);
+      ctx.restore();
+    }
+    parts=parts.filter(p=>p.life>0&&p.y<cvs.height+60);
+    if(parts.length)raf=requestAnimationFrame(loop);
+    else{raf=null;ctx.clearRect(0,0,cvs.width,cvs.height);}
+  }
+
+  /* ---------- live feed ---------- */
+  const NAMES=["NovaBlox_77","LiamPlays","xX_Skyler","PixelOtter","FrostBytez","Milo_Builds","AquaVex","TinCanTom","ZaraRift","GhostPine","Kai_Dev","BlueRocket"];
+  const AMTS=["400 R$","800 R$","1,700 R$","10,000 R$","Premium acc"];
+  function addFeedRow(name,amt){
+    const row=document.createElement("div");
+    row.className="feed-row";
+    const hue=rnd(0,360);
+    row.innerHTML=`
+      <span class="av" style="background:hsl(${hue} 78% 62%)">${name[0].toUpperCase()}</span>
+      <b>${name}</b>
+      <span class="amt">${amt}</span>
+      <span class="t">now</span>`;
+    const feed=$("#feed");
+    feed.prepend(row);
+    while(feed.children.length>9)feed.lastChild.remove();
+  }
+  for(let i=0;i<7;i++)addFeedRow(pick(NAMES),pick(AMTS));
+  setInterval(()=>addFeedRow(pick(NAMES),pick(AMTS)),3400);
+
+  /* ---------- accounts table ---------- */
+  const TIERS=["Classic","Premium","Verified"];
+  function seedAccounts(){
+    const box=$("#accRows");
+    box.innerHTML="";
+    for(let i=0;i<6;i++){
+      const n=pick(NAMES)+rnd(10,99);
+      const t=pick(TIERS);
+      const d=document.createElement("div");
+      d.className="tr";
+      d.innerHTML=`
+        <span>${n}</span>
+        <span class="mono">${makeCode().slice(0,12)}</span>
+        <span class="tag ${t==="Premium"?"p":"c"}">${t}</span>
+        <span style="font-size:.74rem;color:${i<3?"var(--green)":"var(--muted)"}">${i<3?"Available":"Claimed"}</span>`;
+      box.appendChild(d);
+    }
+  }
+  seedAccounts();
+  setInterval(seedAccounts,15000);
+
+  /* ---------- online counter ---------- */
+  let online=12847;
+  setInterval(()=>{
+    online+=rnd(-40,60);
+    $("#onlineCount").textContent=online.toLocaleString();
+  },2600);
+
+  /* ---------- ad rotation ---------- */
+  const ADS=[
+    {t:"Build a Tycoon. Get Rich Fast.",s:"Play free — no download required",b:"Play Now",st:"Robux Rewards Club",ss:"Complete 3 offers, get 5,000 R$ credited."},
+    {t:"Ship a Game in One Weekend.",s:"Free engine, zero install",b:"Start",st:"Daily R$ Drops",ss:"New codes posted every morning at 9am."},
+    {t:"Trade Skins Safely.",s:"Escrow on every deal",b:"Browse",st:"Premium Accounts",ss:"Verified drops with full inventory access."}
+  ];
+  let ai=0;
+  setInterval(()=>{
+    ai=(ai+1)%ADS.length;
+    const a=ADS[ai];
+    $("#leadTitle").textContent=a.t;
+    $("#leadSub").textContent=a.s;
+    $("#leadBtn").textContent=a.b;
+    $("#sideTitle").textContent=a.st;
+    $("#sideSub").textContent=a.ss;
+    $$(".ad-dots b").forEach((d,i)=>d.classList.toggle("on",i===ai));
+  },5200);
+
+  /* ---------- faq ---------- */
+  $$(".qa button").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const qa=btn.parentElement, body=qa.querySelector(".body");
+      const open=qa.classList.contains("open");
+      $$(".qa").forEach(o=>{
+        o.classList.remove("open");
+        o.querySelector(".body").style.maxHeight=null;
+      });
+      if(!open){
+        qa.classList.add("open");
+        body.style.maxHeight=body.scrollHeight+"px";
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
